@@ -6,16 +6,48 @@
     </style>
     <style name="Btn">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:layout_margin">4dp</item>
+        <item name="android:layout_margin">6dp</item>
         <item name="android:background">@drawable/btn</item>
         <item name="android:textColor">#FFFFFF</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:padding">2dp</item>
         <item name="android:maxLines">2</item>
     </style>
     <style name="Key" parent="Btn"><item name="android:onClick">key</item></style>
+    <!-- setas e OK: tamanho fixo, para o direcional ficar igual em qualquer tela -->
+    <style name="Pad" parent="Key">
+        <item name="android:layout_width">74dp</item>
+        <item name="android:layout_height">74dp</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <!-- mais e menos de volume e canal, empilhados -->
+    <style name="Step" parent="Key">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+    <style name="Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#B4BAC8</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Section" parent="Label">
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginLeft">8dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+    <style name="Column">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/panel</item>
+    </style>
     <style name="Row">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
