@@ -6,7 +6,7 @@ Aplicativo Android leve (cerca de 40 KB) para **controlar pela Wi-Fi** e **envia
 
 > *English: lightweight Android remote and DLNA sender for older, non-Android Philips Net TV sets (jointSPACE API v1, port 1925). The app's interface is in Portuguese.*
 
-> **Versão inicial.** A comunicação com a TV foi testada em uma Philips 47PFG5909/78. O app ainda foi pouco testado em celulares: se algo falhar, [abra uma issue](../../issues).
+> **Versão inicial.** O app funcionou em um celular Android com uma Philips 47PFG5909/78. Outros celulares e modelos de TV ainda não foram testados: se algo falhar, [abra uma issue](../../issues).
 
 ## O que ele faz
 
