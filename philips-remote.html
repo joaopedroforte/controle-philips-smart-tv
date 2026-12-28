@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Controle Philips JointSpace</title>
+<style>
+  :root { --bg:#0e0f13; --card:#1a1c23; --btn:#272b36; --btn2:#333a49; --accent:#1e88e5; --txt:#e8eaed; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,Segoe UI,Roboto,sans-serif; display:flex; flex-direction:column; align-items:center; padding:14px 10px 40px; }
+  h1 { font-size:16px; font-weight:600; margin:4px 0 10px; opacity:.8; }
+  .cfg { display:flex; gap:6px; width:100%; max-width:340px; margin-bottom:12px; }
+  .cfg input { flex:1; background:var(--card); border:1px solid #333; color:var(--txt); padding:9px 10px; border-radius:10px; font-size:14px; }
+  .remote { width:100%; max-width:340px; display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; gap:10px; justify-content:center; }
+  button { background:var(--btn); color:var(--txt); border:none; border-radius:14px; padding:16px; font-size:15px; font-weight:600; flex:1; cursor:pointer; transition:transform .05s, background .15s; user-select:none; }
+  button:active { transform:scale(.93); background:var(--accent); }
+  button.sec { background:var(--btn2); }
+  button.power { background:#c0392b; }
+  button.ok { background:var(--accent); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .dpad { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:10px; }
+  .dpad .sp { visibility:hidden; }
+  .lbl { text-align:center; font-size:11px; opacity:.45; margin:6px 0 -2px; text-transform:uppercase; letter-spacing:1px; }
+  #medialist { display:flex; flex-direction:column; gap:8px; }
+  button.media { background:var(--card); text-align:left; font-weight:500; font-size:14px; padding:13px 14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hint { font-size:12px; opacity:.5; text-align:center; padding:8px; line-height:1.4; }
+  #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--card); border:1px solid #333; padding:8px 14px; border-radius:20px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<h1>Controle Philips &middot; JointSpace</h1>
+<div class="cfg">
+  <input id="ip" value="" placeholder="IP da TV, ex.: 192.168.1.50" inputmode="decimal" aria-label="IP da TV">
+</div>
+
+<div class="remote">
+  <div class="row">
+    <button class="power" onclick="k('Standby')">&#9211; Power</button>
+    <button class="sec" onclick="k('Source')">Fonte</button>
+    <button class="sec" onclick="k('AmbilightOnOff')">Ambilight</button>
+  </div>
+
+  <div class="lbl">Navega&ccedil;&atilde;o</div>
+  <div class="dpad">
+    <span class="sp"></span>
+    <button onclick="k('CursorUp')">&#9650;</button>
+    <span class="sp"></span>
+    <button onclick="k('CursorLeft')">&#9664;</button>
+    <button class="ok" onclick="k('Confirm')">OK</button>
+    <button onclick="k('CursorRight')">&#9654;</button>
+    <span class="sp"></span>
+    <button onclick="k('CursorDown')">&#9660;</button>
+    <span class="sp"></span>
+  </div>
+
+  <div class="row">
+    <button class="sec" onclick="k('Home')">&#8962; Home</button>
+    <button class="sec" onclick="k('Back')">&#8617; Voltar</button>
+    <button class="sec" onclick="k('Options')">Opc&otilde;es</button>
+  </div>
+
+  <div class="lbl">Volume / Canal</div>
+  <div class="row">
+    <button onclick="k('VolumeDown')">Vol &minus;</button>
+    <button class="sec" onclick="k('Mute')">&#128263; Mudo</button>
+    <button onclick="k('VolumeUp')">Vol &#43;</button>
+  </div>
+  <div class="row">
+    <button onclick="k('ChannelStepDown')">Canal &minus;</button>
+    <button class="sec" onclick="k('WatchTV')">TV</button>
+    <button onclick="k('ChannelStepUp')">Canal &#43;</button>
+  </div>
+
+  <div class="lbl">M&iacute;dia</div>
+  <div class="row">
+    <button class="sec" onclick="k('Rewind')">&#9194;</button>
+    <button onclick="k('PlayPause')">&#9199;</button>
+    <button class="sec" onclick="k('FastForward')">&#9193;</button>
+    <button class="sec" onclick="k('Stop')">&#9209;</button>
+  </div>
+
+  <div class="lbl">Teclado num&eacute;rico</div>
+  <div class="grid3">
+    <button onclick="k('Digit1')">1</button>
+    <button onclick="k('Digit2')">2</button>
+    <button onclick="k('Digit3')">3</button>
+    <button onclick="k('Digit4')">4</button>
+    <button onclick="k('Digit5')">5</button>
+    <button onclick="k('Digit6')">6</button>
+    <button onclick="k('Digit7')">7</button>
+    <button onclick="k('Digit8')">8</button>
+    <button onclick="k('Digit9')">9</button>
+    <button class="sec" onclick="k('Dot')">&middot;</button>
+    <button onclick="k('Digit0')">0</button>
+    <button class="sec" onclick="k('Back')">&#9003;</button>
+  </div>
+
+  <div class="lbl">Enviar m&iacute;dia (DLNA)</div>
+  <div class="row">
+    <button onclick="avt('play')">&#9654; Play</button>
+    <button class="sec" onclick="avt('pause')">&#10073;&#10073;</button>
+    <button class="sec" onclick="avt('stop')">&#9209; Parar</button>
+    <button class="sec" onclick="listMedia()">&#8635;</button>
+  </div>
+  <div id="medialist"><div class="hint">Carregando&hellip;</div></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 900);
+  }
+  try { var ipEl = document.getElementById('ip'); ipEl.value = ipEl.value || localStorage.getItem('ip') || ''; } catch (e) {}
+  function k(key) {
+    var ip = document.getElementById('ip').value.trim();
+    if (!ip) { toast('Digite o IP da TV'); return; }
+    try { localStorage.setItem('ip', ip); } catch (e) {}
+    // no-cors: a TV nao envia cabecalhos CORS, entao e "dispara e esquece".
+    // Nao defina Content-Type (application/json dispararia preflight, que a TV ignora).
+    fetch('http://' + ip + ':1925/1/input/key', {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({ key: key })
+    }).catch(function(){});
+    toast(key);
+  }
+
+  // --- Mídia via DLNA (precisa do servidor philips-cast.py; funciona ao abrir por http://IP:8099) ---
+  async function listMedia() {
+    var box = document.getElementById('medialist');
+    try {
+      var r = await fetch('/list');
+      var files = await r.json();
+      if (!files.length) { box.innerHTML = '<div class="hint">Nenhum v&iacute;deo/foto na pasta servida.</div>'; return; }
+      box.innerHTML = '';
+      files.forEach(function (f) {
+        var b = document.createElement('button');
+        b.className = 'media'; b.textContent = f;
+        b.onclick = function () { castFile(f); };
+        box.appendChild(b);
+      });
+    } catch (e) {
+      box.innerHTML = '<div class="hint">Para enviar m&iacute;dia, rode <b>philips-cast.py</b> e abra esta p&aacute;gina por <b>http://IP-do-PC:8099</b>.</div>';
+    }
+  }
+  async function castFile(f) {
+    toast('Enviando\u2026');
+    try {
+      var r = await fetch('/cast?f=' + encodeURIComponent(f));
+      toast(r.ok ? 'Na TV: ' + f : 'Falhou');
+    } catch (e) { toast('Falhou'); }
+  }
+  async function avt(a) {
+    try { await fetch('/' + a); toast(a); } catch (e) {}
+  }
+  listMedia();
+</script>
+</body>
+</html>

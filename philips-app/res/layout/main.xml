@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:padding="8dp">
+    <LinearLayout style="@style/Row" android:gravity="center_vertical">
+        <TextView android:id="@+id/tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2"
+            android:padding="8dp" android:textColor="#E8EAED" android:textSize="15sp" />
+            <Button android:id="@+id/search" style="@style/Btn" android:text="Buscar" android:onClick="search" />
+            <Button android:id="@+id/ip" style="@style/Btn" android:text="IP" android:onClick="askIp" />
+    </LinearLayout>
+    <LinearLayout style="@style/Row">
+            <Button android:id="@+id/tabKeys" style="@style/Btn" android:text="Controle" android:onClick="tab" />
+            <Button android:id="@+id/tabMedia" style="@style/Btn" android:text="Mídia" android:onClick="tab" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/keys" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Standby" android:text="Power" />
+            <Button style="@style/Key" android:tag="Source" android:text="Fonte" />
+            <Button style="@style/Key" android:tag="Mute" android:text="Mudo" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:layout_margin="4dp" />
+            <Button style="@style/Key" android:tag="CursorUp" android:text="▲" android:contentDescription="Cima" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:layout_margin="4dp" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="CursorLeft" android:text="◀" android:contentDescription="Esquerda" />
+            <Button style="@style/Key" android:tag="Confirm" android:text="OK" />
+            <Button style="@style/Key" android:tag="CursorRight" android:text="▶" android:contentDescription="Direita" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:layout_margin="4dp" />
+            <Button style="@style/Key" android:tag="CursorDown" android:text="▼" android:contentDescription="Baixo" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:layout_margin="4dp" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Home" android:text="Home" />
+            <Button style="@style/Key" android:tag="Back" android:text="Voltar" />
+            <Button style="@style/Key" android:tag="Options" android:text="Opções" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="VolumeDown" android:text="Vol −" android:contentDescription="Diminuir volume" />
+            <Button style="@style/Key" android:tag="VolumeUp" android:text="Vol +" android:contentDescription="Aumentar volume" />
+            <Button style="@style/Key" android:tag="ChannelStepDown" android:text="Canal −" android:contentDescription="Canal anterior" />
+            <Button style="@style/Key" android:tag="ChannelStepUp" android:text="Canal +" android:contentDescription="Próximo canal" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Digit1" android:text="1" />
+            <Button style="@style/Key" android:tag="Digit2" android:text="2" />
+            <Button style="@style/Key" android:tag="Digit3" android:text="3" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Digit4" android:text="4" />
+            <Button style="@style/Key" android:tag="Digit5" android:text="5" />
+            <Button style="@style/Key" android:tag="Digit6" android:text="6" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Digit7" android:text="7" />
+            <Button style="@style/Key" android:tag="Digit8" android:text="8" />
+            <Button style="@style/Key" android:tag="Digit9" android:text="9" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Dot" android:text="." android:contentDescription="Ponto" />
+            <Button style="@style/Key" android:tag="Digit0" android:text="0" />
+            <Button style="@style/Key" android:tag="WatchTV" android:text="TV" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="AmbilightOnOff" android:text="Ambilight" />
+            <Button style="@style/Key" android:tag="Info" android:text="Info" />
+            <Button style="@style/Key" android:tag="Subtitle" android:text="Legenda" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <Button style="@style/Key" android:tag="Rewind" android:text="◀◀" android:contentDescription="Retroceder" />
+            <Button style="@style/Key" android:tag="PlayPause" android:text="Play/Pausa" />
+            <Button style="@style/Key" android:tag="Stop" android:text="Parar" />
+            <Button style="@style/Key" android:tag="FastForward" android:text="▶▶" android:contentDescription="Avançar" />
+        </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <ScrollView android:id="@+id/media" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/pick" style="@style/Btn" android:text="Escolher foto, vídeo ou música" android:onClick="pick" />
+        </LinearLayout>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="#E8EAED" android:textSize="16sp" android:text="" />
+        <SeekBar android:id="@+id/seek" android:layout_width="match_parent" android:layout_height="48dp" android:enabled="false" android:contentDescription="Posição da reprodução" />
+        <TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="#E8EAED" android:textSize="14sp" android:text="" />
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/play" style="@style/Btn" android:text="Play" android:onClick="transport" />
+            <Button android:id="@+id/pause" style="@style/Btn" android:text="Pausar" android:onClick="transport" />
+            <Button android:id="@+id/stop" style="@style/Btn" android:text="Parar" android:onClick="transport" />
+        </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

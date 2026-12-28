@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Controle Philips</string>
+    <style name="App" parent="@android:style/Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg</item>
+    </style>
+    <style name="Btn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:background">@drawable/btn</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:padding">2dp</item>
+        <item name="android:maxLines">2</item>
+    </style>
+    <style name="Key" parent="Btn"><item name="android:onClick">key</item></style>
+    <style name="Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+</resources>
